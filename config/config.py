@@ -1,5 +1,11 @@
-# Paramètres de scraping
-class Config():
+"""
+Configuration module for the web scraper.
+
+Contains all scraping parameters, HTTP headers, and database settings.
+Modify values in this class to customize scraper behavior.
+"""
+
+class Config:
     BASE_URL = "http://books.toscrape.com/catalogue/page-{}.html"
     MAX_PAGES = 5  # Limiter pour les tests
     DELAY_BETWEEN_REQUESTS = 1  # secondes

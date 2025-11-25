@@ -1,10 +1,33 @@
+"""
+PostgreSQL database module with ACID compliance.
+
+This module provides a Database class that manages connections to PostgreSQL,
+handles transactions with ACID properties, and provides methods for storing
+and retrieving scraped article data.
+
+ACID Properties:
+    - Atomicity: All operations in a transaction succeed or all fail
+    - Consistency: UNIQUE constraints prevent duplicate data
+    - Isolation: Transactions are isolated from each other
+    - Durability: Committed data is persisted to disk
+
+Example:
+    db = Database()
+    db.connect()
+    db.create_tables()
+    inserted, skipped = db.insert_articles(articles)
+    all_data = db.get_all_articles()
+    db.close()
+"""
+
 import psycopg2
 from psycopg2 import extras
 from contextlib import contextmanager
 from dotenv import dotenv_values
-import  sys
+import sys
 
 sys.path.append("../.env")
+
 
 class Database:
     def __init__(self):
